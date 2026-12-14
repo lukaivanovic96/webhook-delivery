@@ -3,7 +3,7 @@
 A service that accepts events and delivers them to registered subscribers as signed
 HTTP webhooks, with retries and a dead-letter queue.
 
-**Stack:** Java 21, Spring Boot 3, RabbitMQ, MongoDB, Maven, Docker Compose.
+**Stack:** Java 17, Spring Boot 3, RabbitMQ, MongoDB, Maven, Docker Compose.
 
 ## Planned scope (v1)
 
@@ -18,7 +18,7 @@ Status: `POST /subscriptions` implemented. The rest of v1 is in progress.
 
 ## Running locally
 
-Prerequisites: JDK 21, Maven 3.9+, Docker.
+Prerequisites: JDK 17+, Maven 3.9+, Docker.
 
 ```bash
 # Start MongoDB and RabbitMQ
