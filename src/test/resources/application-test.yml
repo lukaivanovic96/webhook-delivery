@@ -1,0 +1,5 @@
+# Separate database so tests never touch local dev data.
+spring:
+  data:
+    mongodb:
+      database: webhooks_test

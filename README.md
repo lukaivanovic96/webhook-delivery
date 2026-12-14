@@ -14,7 +14,7 @@ HTTP webhooks, with retries and a dead-letter queue.
 - `GET /deliveries`: delivery log with status; `POST /deliveries/{id}/retry`: manual redelivery
 - MongoDB stores subscribers and the delivery log
 
-Status: project skeleton only. No endpoints yet.
+Status: `POST /subscriptions` implemented. The rest of v1 is in progress.
 
 ## Running locally
 
