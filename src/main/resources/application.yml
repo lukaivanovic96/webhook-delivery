@@ -6,6 +6,8 @@ spring:
     mongodb:
       # Root user lives in the "admin" database, hence authSource=admin.
       uri: ${MONGODB_URI:mongodb://webhook:webhook@localhost:27017/webhooks?authSource=admin}
+      # Create indexes declared with @Indexed on startup (e.g. the unique idempotency key).
+      auto-index-creation: true
 
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}

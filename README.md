@@ -14,7 +14,7 @@ HTTP webhooks, with retries and a dead-letter queue.
 - `GET /deliveries`: delivery log with status; `POST /deliveries/{id}/retry`: manual redelivery
 - MongoDB stores subscribers and the delivery log
 
-Status: `POST /subscriptions` implemented. The rest of v1 is in progress.
+Status: `POST /subscriptions` and `POST /events` implemented. The rest of v1 is in progress.
 
 ## Running locally
 
@@ -32,6 +32,20 @@ mvn spring-boot:run
 ```
 
 RabbitMQ management UI: http://localhost:15672 (user `webhook`, password `webhook`).
+
+## API so far
+
+```bash
+curl -i -X POST localhost:8080/subscriptions -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.com/hook","secret":"0123456789abcdef","eventTypes":["order.created"]}'
+
+curl -i -X POST localhost:8080/events -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: order-42-created' \
+  -d '{"type":"order.created","payload":{"orderId":42}}'
+```
+
+`POST /events` returns `202` for a new event, `200` with the original event when the same
+`Idempotency-Key` and body are sent again, and `409` when the key is reused with a different body.
 
 ## Configuration
 
